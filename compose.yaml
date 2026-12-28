@@ -1,0 +1,47 @@
+name: svnit-portal
+services:
+  db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: portal_owner
+      POSTGRES_PASSWORD: owner_local
+      POSTGRES_DB: portal
+    ports: ["127.0.0.1:55432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./infra/postgres/roles.sql:/docker-entrypoint-initdb.d/01-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal_owner -d portal -h 127.0.0.1"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+  mail:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:11025:1025", "127.0.0.1:18025:8025"]
+  storage:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: portal_local
+      MINIO_ROOT_PASSWORD: local_only_storage
+    ports: ["127.0.0.1:19000:9000", "127.0.0.1:19001:9001"]
+    volumes: [objects:/data]
+  bucket:
+    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
+    depends_on: [storage]
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        for i in $(seq 1 30); do
+          if mc alias set dev http://storage:9000 portal_local local_only_storage && mc mb --ignore-existing dev/portal-dev; then
+            mc anonymous set none dev/portal-dev
+            exit 0
+          fi
+          sleep 2
+        done
+        exit 1
+    profiles: [bootstrap]
+volumes:
+  pgdata:
+  objects:
