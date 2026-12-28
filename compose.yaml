@@ -1,0 +1,31 @@
+name: svnit-portal
+services:
+  db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: portal_owner
+      POSTGRES_PASSWORD: owner_local
+      POSTGRES_DB: portal
+    ports: ["127.0.0.1:55432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./infra/postgres/roles.sql:/docker-entrypoint-initdb.d/01-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal_owner -d portal -h 127.0.0.1"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+  mail:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:11025:1025", "127.0.0.1:18025:8025"]
+  storage:
+    image: chrislusf/seaweedfs:4.58
+    environment:
+      AWS_ACCESS_KEY_ID: portal_local
+      AWS_SECRET_ACCESS_KEY: local_only_storage
+      S3_BUCKET: portal-dev
+    ports: ["127.0.0.1:19000:8333"]
+    volumes: [weeddata:/data]
+volumes:
+  pgdata:
+  weeddata:

@@ -1,0 +1,14 @@
+{
+  "Rules": [
+    {
+      "ID": "abort-partial-uploads",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": ""
+      },
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 1
+      }
+    }
+  ]
+}
