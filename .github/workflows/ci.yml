@@ -21,7 +21,7 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version-file: apps/matcher/.python-version
       - name: Install project tools
