@@ -1,0 +1,36 @@
+.controls,.row,.heading,.switcher {display:flex;gap:12px;align-items:center;justify-content:space-between}
+.controls {background:var(--ink);padding:16px;border-radius:16px}
+.controls input,.controls select,.switcher button,.empty button {border:0;border-radius:9px;padding:13px 16px}
+.controls input,.controls select {background:white;min-width:0;height:50px}
+.controls input {flex:1}
+.controls select {width:210px}
+.switcher {gap:2px}
+.switcher button {background:transparent;color:white}
+.switcher button[aria-pressed="true"],.empty button {background:#ffbc81;color:#302310;font-weight:600}
+.controls :focus-visible {outline-color:#ffce9e;outline-offset:2px}
+.heading {margin:36px 0 18px}
+.heading h2 {font:normal 32px var(--serif);letter-spacing:-1px;margin:0}
+.heading span,.card p {color:var(--muted);font-size:15px}
+.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card {display:flex;flex-direction:column;padding:23px;background:white;border:1px solid var(--line);border-radius:15px}
+.icon {display:grid;place-items:center;width:54px;height:54px;background:#f5f3e9;border-radius:13px}
+.row strong {background:#e2f3e9;color:#1f6547;font-size:13px;padding:4px 12px;border-radius:25px}
+.row strong[data-kind="Lost"] {background:#ffebdd;color:#9f3d20}
+.card h3 {font:600 23px/1.2 var(--serif);letter-spacing:-.6px;margin:20px 0 8px}
+.card p {margin:0 0 22px;flex:1}
+.place {border-top:1px solid var(--line);padding-top:14px;font-size:14px;font-weight:600}
+.place::before {content:"";display:inline-block;background:#e87949;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.empty {text-align:center;padding:30px 0}
+@media(max-width:870px){
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .controls {flex-wrap:wrap}
+  .switcher {width:100%}
+  .switcher button {flex:1}
+}
+@media(max-width:600px){
+  .grid {grid-template-columns:1fr}
+  .controls input,.controls select {flex:auto;width:100%}
+  .controls {padding:12px;gap:9px}
+  .heading h2 {font-size:26px}
+  .switcher button {padding:11px 8px}
+}

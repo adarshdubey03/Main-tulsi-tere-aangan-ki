@@ -1,0 +1,9 @@
+:root {
+  --ink: #113d37;
+  --muted: #50665f;
+  --paper: #faf9f3;
+  --line: #d8dfd6;
+  --accent: #b74723;
+  --max: 1120px;
+  --serif: Georgia, 'Times New Roman', serif;
+}
