@@ -1,0 +1,55 @@
+name: Portal checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: portal-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: apps/matcher/.python-version
+      - name: Install project tools
+        run: npm install --global pnpm@10.32.1 && python -m pip install uv
+      - name: Install frozen dependencies
+        run: pnpm install --frozen-lockfile && uv sync --project apps/matcher --locked
+      - name: Check lint, types, unit tests and production build
+        run: |
+          uv run --project apps/matcher --frozen ruff check apps/matcher
+          pnpm check
+      - name: Check migration history
+        run: |
+          pnpm db:generate
+          test -z "$(git status --porcelain -- apps/web/drizzle)"
+      - if: always() && !cancelled()
+        name: Start local services and migrate a fresh database
+        run: |
+          pnpm run setup:local
+          pnpm db:migrate
+          pnpm db:seed
+          pnpm test:db
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:18025/livez
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:19000/minio/health/live
+      - name: Test the noticeboard in Chromium
+        run: |
+          pnpm --filter @svnit/web exec playwright install --with-deps chromium
+          pnpm test:e2e
+      - if: failure()
+        run: docker compose ps -a
+      - if: always()
+        run: docker compose down

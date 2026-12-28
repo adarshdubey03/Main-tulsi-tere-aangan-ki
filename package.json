@@ -6,7 +6,6 @@
     "node": ">=26 <27"
   },
   "scripts": {
-    "setup": "node scripts/setup.mjs",
     "dev": "pnpm --filter @svnit/web dev",
     "build": "pnpm --filter @svnit/web build",
     "lint": "pnpm --filter @svnit/web lint",
@@ -14,13 +13,14 @@
     "test": "pnpm --filter @svnit/web test",
     "test:db": "pnpm --filter @svnit/web test:db",
     "test:e2e": "pnpm --filter @svnit/web test:e2e",
-    "test:ml": "uv run --project apps/matcher --frozen pytest apps/matcher/tests",
+    "test:ml": "uv run --project apps/matcher --frozen python -m pytest apps/matcher/tests",
     "db:generate": "pnpm --filter @svnit/web db:generate",
     "db:migrate": "pnpm --filter @svnit/web db:migrate",
     "db:seed": "pnpm --filter @svnit/web db:seed",
-    "services:up": "docker compose up -d --wait",
+    "services:up": "docker compose up -d --wait && docker compose run --rm bucket",
     "services:down": "docker compose down",
     "matcher": "uv run --project apps/matcher --frozen python -m matcher",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:ml && pnpm build"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:ml && pnpm build",
+    "setup:local": "node scripts/setup.mjs"
   }
 }

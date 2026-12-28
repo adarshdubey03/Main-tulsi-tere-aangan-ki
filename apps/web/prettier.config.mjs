@@ -1,1 +1,2 @@
-export default { printWidth: 100, trailingComma: "all" };
+const config = { printWidth: 100, trailingComma: "all" };
+export default config;
