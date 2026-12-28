@@ -17,7 +17,7 @@
     "db:generate": "pnpm --filter @svnit/web db:generate",
     "db:migrate": "pnpm --filter @svnit/web db:migrate",
     "db:seed": "pnpm --filter @svnit/web db:seed",
-    "services:up": "docker compose up -d --wait && docker compose run --rm bucket",
+    "services:up": "docker compose up -d --wait",
     "services:down": "docker compose down",
     "matcher": "uv run --project apps/matcher --frozen python -m matcher",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:ml && pnpm build",

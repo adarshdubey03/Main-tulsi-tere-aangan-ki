@@ -7,7 +7,7 @@
 | Readiness | http://localhost:3000/api/health/ready | Returns HTTP 200 after migration or 503 when the database is unavailable |
 | PostgreSQL | 127.0.0.1:55432 | Run `pnpm test:db` |
 | Mailpit | http://127.0.0.1:18025 | Local mailbox, SMTP on port 11025 |
-| MinIO | http://127.0.0.1:19001 | Console, S3 API on port 19000, private bucket portal-dev |
+| SeaweedFS | http://127.0.0.1:19000 | S3 API with the private bucket portal-dev. Anonymous listings should return 403 |
 
 Run `docker compose config -q` to validate configuration and `docker compose ps` to inspect services. If Docker is unreachable, start the Linux engine and wait for it to finish starting. For local port collisions update host mappings and corresponding root environment values together.
 

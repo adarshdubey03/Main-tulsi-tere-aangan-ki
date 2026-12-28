@@ -19,7 +19,7 @@ pnpm dev
 
 Open [localhost:3000](http://localhost:3000). To try just the sample board, skip the setup step. The readiness endpoint will report unavailable until the database is up and migrated.
 
-The local setup command creates a private root `.env` from the example if absent, starts PostgreSQL, Mailpit and MinIO, prepares a private bucket, syncs Python packages, runs migrations and seeds categories and locations. It preserves an existing `.env`. Use local credentials only. The checked-in Compose credentials are public test values.
+The local setup command creates a private root `.env` from the example if absent, starts PostgreSQL, Mailpit and SeaweedFS, prepares a private bucket, syncs Python packages, runs migrations and seeds categories and locations. It preserves an existing `.env`. Use local credentials only. The checked-in Compose credentials are public test values.
 
 | Command | Purpose |
 | --- | --- |

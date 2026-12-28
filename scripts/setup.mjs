@@ -13,7 +13,6 @@ if (!existsSync(".env")) {
     randomBytes(32).toString("hex")), { flag: "wx", mode: 0o600 });
 }
 run("docker", "compose", "up", "-d", "--wait");
-run("docker", "compose", "run", "--rm", "bucket");
 run("uv", "sync", "--project", "apps/matcher", "--frozen");
 for (const task of ["db:migrate", "db:seed"]) {
   run(process.execPath, process.env.npm_execpath, task);

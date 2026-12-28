@@ -19,29 +19,13 @@ services:
     image: axllent/mailpit:v1.27
     ports: ["127.0.0.1:11025:1025", "127.0.0.1:18025:8025"]
   storage:
-    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
-    command: server /data --console-address ":9001"
+    image: chrislusf/seaweedfs:4.58
     environment:
-      MINIO_ROOT_USER: portal_local
-      MINIO_ROOT_PASSWORD: local_only_storage
-    ports: ["127.0.0.1:19000:9000", "127.0.0.1:19001:9001"]
-    volumes: [objects:/data]
-  bucket:
-    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
-    depends_on: [storage]
-    entrypoint:
-      - /bin/sh
-      - -ec
-      - |
-        for i in $(seq 1 30); do
-          if mc alias set dev http://storage:9000 portal_local local_only_storage && mc mb --ignore-existing dev/portal-dev; then
-            mc anonymous set none dev/portal-dev
-            exit 0
-          fi
-          sleep 2
-        done
-        exit 1
-    profiles: [bootstrap]
+      AWS_ACCESS_KEY_ID: portal_local
+      AWS_SECRET_ACCESS_KEY: local_only_storage
+      S3_BUCKET: portal-dev
+    ports: ["127.0.0.1:19000:8333"]
+    volumes: [weeddata:/data]
 volumes:
   pgdata:
-  objects:
+  weeddata:
