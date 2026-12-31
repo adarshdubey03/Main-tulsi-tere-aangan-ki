@@ -41,4 +41,4 @@ For browser tests, stop the development server on port 3000, run `pnpm build`, t
 | B · Identity and claims | [Server](apps/web/src/server), [auth](apps/web/src/features/auth), [claims](apps/web/src/features/claims) | Verify the test mailbox flow and enforce claim ownership |
 | C · Matching and inbox | [Python](apps/matcher), [contract](contracts/matching), [notifications](apps/web/src/features/notifications) | Rank eligible reports in both directions and publish results safely |
 
-Read the [contribution guide](CONTRIBUTING.md), [architecture](docs/architecture.md), [development runbook](docs/runbook.md) and [privacy boundaries](docs/privacy.md) before connecting real services.
+Read the [contribution guide](CONTRIBUTING.md), [architecture](docs/architecture.md), [development runbook](docs/runbook.md) and [privacy boundaries](docs/privacy.md) before connecting real service.
